@@ -1,0 +1,16 @@
+[Unit]
+Description=Clawdbot Prometheus Exporter
+Documentation=https://github.com/tyrocca/clawdbot-prometheus-exporter
+After=network.target
+
+[Service]
+Type=simple
+User=ty
+WorkingDirectory=/home/ty/code/clawdbot-prometheus-exporter
+ExecStart=/home/ty/code/clawdbot-prometheus-exporter/venv/bin/python /home/ty/code/clawdbot-prometheus-exporter/clawdbot_exporter.py --port 9101
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
